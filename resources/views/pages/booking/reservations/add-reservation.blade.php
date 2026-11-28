@@ -43,7 +43,7 @@ new #[Layout('layouts::panel', ['title' => 'Add Reservation'])] class extends Co
         ]);
 
         $this->dispatch('success', ['message' => 'Reservation created successfully.']);
-        $this->redirect(route('reservations'));
+        $this->redirect(route('reservations'), true);
     }
 };
 ?>
@@ -53,15 +53,20 @@ new #[Layout('layouts::panel', ['title' => 'Add Reservation'])] class extends Co
         <div class="card-body">
             <h2 class="card-title">Add Reservation</h2>
             <form wire:submit.prevent="save">
-                <div class="mb-3">
-                    <label for="customer_id" class="form-label">Customer</label>
-                    <select class="form-select @error('customer_id') is-invalid @enderror" id="customer_id" wire:model.defer="customer_id">
-                        <option value="">Select a customer</option>
-                        @foreach ($customers as $customer)
-                            <option value="{{ $customer->id }}">{{ $customer->first_name }} {{ $customer->last_name }}</option>
-                        @endforeach
-                    </select>
-                    @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <div class="d-flex flex-wrap gap-3 mb-3">
+                    <div class="flex-grow-1">
+                        <label for="customer_id" class="form-label">Customer</label>
+                        <select class="form-select @error('customer_id') is-invalid @enderror" id="customer_id" wire:model.defer="customer_id">
+                            <option value="">Select Customer</option>
+                            @foreach($customers as $customer)
+                                <option value="{{ $customer->id }}">{{ $customer->full_name }}</option>
+                            @endforeach
+                        </select>
+                        @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="align-self-end">
+                        <a href="{{ route('customers.add', ['source' => 'reservation']) }}" class="btn btn-primary">Add New Customer</a>
+                    </div>
                 </div>
                 <div class="mb-3">
                     <label for="stay_type" class="form-label">Stay Type</label>
@@ -78,7 +83,7 @@ new #[Layout('layouts::panel', ['title' => 'Add Reservation'])] class extends Co
                 </div>
                 <div class="mb-3">
                     <label for="check_out_date" class="form-label">Check-out Date</label>
-                    <input type="date" class="form-control @error('check_out_date') is-invalid @enderror" id="check_out_date" wire:model.defer="check_out_date" @if>
+                    <input type="date" class="form-control @error('check_out_date') is-invalid @enderror" id="check_out_date" wire:model.defer="check_out_date">
                     @error('check_out_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <div class="mb-3">

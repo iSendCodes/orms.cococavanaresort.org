@@ -26,6 +26,7 @@ new #[Layout('layouts::panel', ['title' => 'Customers'])] class extends Componen
         $customer = Customer::findOrFail($id);
         $customer->delete();
         $this->dispatch('alert', ['type' => 'success', 'message' => 'Customer deleted successfully.']);
+        $this->redirect(route('customers'), true);
     }
 };
 ?>

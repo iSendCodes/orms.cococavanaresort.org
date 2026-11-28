@@ -14,6 +14,11 @@ class Customer extends Model
         'address',
     ];
 
+    public function getFullNameAttribute()
+    {
+        return "{$this->first_name} {$this->last_name}";
+    }
+
     public function reservations()
     {
         return $this->hasMany(Reservation::class);

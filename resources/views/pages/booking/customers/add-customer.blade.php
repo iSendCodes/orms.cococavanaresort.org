@@ -31,7 +31,11 @@ new #[Layout('layouts::panel', ['title' => 'Add Customer'])] class extends Compo
         ]);
 
         $this->dispatch('alert', ['type' => 'success', 'message' => 'Customer added successfully.']);
-        $this->redirect(route('customers'), true);
+        if (request()->has('source') == 'reservation') {
+            $this->redirect(route('reservations.add', ['customer_id' => Customer::latest()->first()->id]), true);
+        } else {
+            $this->redirect(route('customers'), true);
+        }
     }
 };
 ?>

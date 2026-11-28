@@ -57,7 +57,7 @@ new #[Layout('layouts::panel', ['title' => 'Add Room'])] class extends Component
             <form wire:submit.prevent="addRoom">
                 <div class="mb-3">
                     <label for="name" class="form-label">Room Name</label>
-                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" wire:model.defer="name">
+                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" wire:model.defer="name" autofocus>
                     @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 @if (auth()->user()->isSuperAdmin())
